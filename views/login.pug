@@ -1,0 +1,9 @@
+extends layout
+block content
+  h2 Login
+  if error
+    p(style="color:red") #{error}
+  form(method="POST" action="/login")
+    div: input(name="username" placeholder="Username" required)
+    div: input(type="password" name="password" placeholder="Password" required)
+    button(type="submit") Login

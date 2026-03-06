@@ -1,0 +1,21 @@
+extends layout
+//use layout
+block content
+  style.
+    .column { float: left; }
+    .left { width: 10%; }
+    .right { width: 25%; }
+    .middle { width: 65%; }
+
+  select#restaurant-select
+  br
+  br
+  div#info
+  div#main
+    div.column.left#left
+    div.column.middle#middle
+    div.column.right#right
+
+  script(src="/orderform.js")
+  script.
+    init();

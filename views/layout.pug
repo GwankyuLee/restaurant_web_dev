@@ -1,0 +1,22 @@
+doctype html
+html
+  head
+    title Food Server
+    style.
+      body { font-family: sans-serif; padding: 20px; }
+      nav { background: #eee; padding: 10px; margin-bottom: 20px; }
+      nav a { margin-right: 15px; }
+  body
+    nav
+      a(href="/") Home
+      a(href="/users") Users
+      if currentUser
+        a(href="/order") Order Food
+        a(href=`/users/${currentUser._id}`) Profile
+        a(href="/logout") Logout
+        span (Logged in as #{currentUser.username})
+      else
+        a(href="/login") Login
+        a(href="/register") Register
+    
+    block content

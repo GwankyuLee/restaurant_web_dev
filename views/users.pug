@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  h2 Users
+  form(method="GET" action="/users")
+    input(type="text" name="name" placeholder="Search...")
+    button(type="submit") Search
+  ul
+    each user in users
+      li: a(href=`/users/${user._id}`) #{user.username}

@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h2 Order Summary
+  p Restaurant: #{order.restaurantName}
+  p Customer: #{order.userId.username}
+  
+  h3 Items
+  ul
+    each item in order.items
+      li #{item.quantity} x #{item.name}
+
+  hr
+  p Subtotal: $#{order.subtotal.toFixed(2)}
+  p Tax: $#{order.tax.toFixed(2)}
+  p Fee: $#{order.fee.toFixed(2)}
+  h3 Total: $#{order.total.toFixed(2)}

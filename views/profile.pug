@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  h2 Profile: #{profile.username}
+  
+  if isOwner
+    form(method="POST" action=`/users/${profile._id}/privacy`)
+      label Private Mode: 
+      input(type="checkbox" name="privacy" checked=profile.privacy onChange="this.form.submit()") 
+      //simple auto-submit on toggle
+
+  h3 Order History
+  ul
+    each order in orders
+      li: a(href=`/orders/${order._id}`) #{order.restaurantName} ($#{order.total.toFixed(2)})
