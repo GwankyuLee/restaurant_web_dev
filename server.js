@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 const path = require('path');
 
 // Import models
@@ -11,7 +12,10 @@ const Restaurant = require('./models/Restaurant');
 const app = express();
 app.use(express.json());
 
-mongoose.connect('mongodb://127.0.0.1:27017/restaurantDB')
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/restaurantDB';
+const SESSION_SECRET = process.env.SESSION_SECRET || 'a4_secret_key';
+
+mongoose.connect(MONGO_URI)
   .then(() => console.log("Connected to 'restaurantDB' database"))
   .catch(err => console.error("DB Error:", err));
 
@@ -24,9 +28,17 @@ app.use(express.urlencoded({ extended: true }));
 
 //set up session
 app.use(session({
-  secret: 'a4_secret_key',
+  secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: MONGO_URI,
+    collectionName: 'sessions',
+    ttl: 7 * 24 * 60 * 60
+  }),
+  cookie: {
+    maxAge: 7 * 24 * 60 * 60 * 1000
+  }
 }));
 
 //expose session user to templates
