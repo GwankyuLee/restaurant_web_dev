@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const MongoStore = require('connect-mongo').default;
 const path = require('path');
 
 // Import models
@@ -10,7 +10,6 @@ const Order = require('./models/Order');
 const Restaurant = require('./models/Restaurant');
 
 const app = express();
-app.use(express.json());
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/restaurantDB';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'a4_secret_key';
@@ -79,7 +78,7 @@ app.post('/register', async (req, res) => {
 app.get('/login', (req, res) => res.render('login'));
 app.post('/login', async (req, res) => {
   try {
-    const user = await User.findOne({ username: req.body.username });
+    const user = await User.findOne({ username: req.body.username }).select('+password');
     if (user && await user.comparePassword(req.body.password)) {
       req.session.user = user;
       res.redirect('/');

@@ -194,7 +194,7 @@ async function seedDatabase() {
 
     // Seed users
     const users = userNames.map(name => ({ username: name, password: name, privacy: false }));
-    await User.insertMany(users);
+    await User.create(users);
     console.log(`${users.length} users added`);
 
     // Seed restaurants
